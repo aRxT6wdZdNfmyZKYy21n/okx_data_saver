@@ -37,8 +37,8 @@ logger = logging.getLogger(
 )
 
 _INITIAL_TRADE_ID_BY_SYMBOL_NAME_MAP = {
-    'BTC-USDT': 744536971,
-    'ETH-USDT': 600257838,
+    'BTC-USDT': 774536971,
+    'ETH-USDT': 620257838,
 }
 
 _SYMBOL_NAMES = [
@@ -285,7 +285,7 @@ async def save_trades(
         )
 
         await asyncio.sleep(
-            0.5  # s
+            0.1  # s
         )
 
 
@@ -306,7 +306,7 @@ async def start_trades_saving_loop() -> None:
                 )
 
             await asyncio.sleep(
-                0.5  # s
+                0.1  # s
             )
 
 

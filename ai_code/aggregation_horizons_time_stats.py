@@ -2,7 +2,7 @@
 """
 Скрипт подсчёта статистики по времени для агрегированных горизонтов.
 
-Загружает сделки из okx_data_set_record_data_2 (Polars), для каждого горизонта
+Загружает сделки из okx_data_set_record_data_3 (Polars), для каждого горизонта
 x2, x4, …, x1024 строит скользящие окна (шаг 1), вычисляет дельту времени окна
 (end_timestamp_ms последней − start_timestamp_ms первой), по списку дельт считает
 min, max, std, avg. Выводит статистику в мс, секундах и минутах.
@@ -16,7 +16,7 @@ import traceback
 import polars
 
 from enumerations import SymbolId
-from main.save_final_data_set_2.schemas import OKXDataSetRecordData_2
+from main.save_final_data_set_3.schemas import OKXDataSetRecordData_3
 from settings import settings
 
 logging.basicConfig(
@@ -37,6 +37,12 @@ HORIZONS = [
     ('x256', 256),
     ('x512', 512),
     ('x1024', 1024),
+    ('x2048', 2048),
+    ('x4096', 4096),
+    ('x8192', 8192),
+    ('x16384', 16384),
+    ('x32768', 32768),
+    ('x65536', 65536),
 ]
 
 MS_PER_SECOND = 1000
@@ -88,7 +94,7 @@ def _load_trades(symbol_id: SymbolId, offset: int, limit: int) -> polars.DataFra
         ', start_trade_id'
         ', start_timestamp_ms'
         ', end_timestamp_ms'
-        f' FROM {OKXDataSetRecordData_2.__tablename__}'
+        f' FROM {OKXDataSetRecordData_3.__tablename__}'
         ' WHERE'
         f' symbol_id = {symbol_id.name!r}'
         ' ORDER BY'
